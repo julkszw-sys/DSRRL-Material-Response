@@ -1,0 +1,18 @@
+name: V475 existing RX34 builder hook source contract
+on:
+  push:
+    branches: [research/v475-reuse-existing-rx34-builder-hook-20261201]
+  pull_request:
+    branches: [agent/v231-release-clean-from-b235-recovery-20261117]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify the current hook is reusable but not yet a LightBank ingress
+        run: python3 research/v475/test_v475_existing_hook_source.py
